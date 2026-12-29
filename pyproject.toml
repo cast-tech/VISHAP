@@ -1,0 +1,23 @@
+[project]
+name = "vishap"
+version = "1.0.0"
+description = "VISHAP: CPG-grounded C/C++ vulnerability discovery with local LLM triage"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2,<3",
+    "cpgqls-client==0.0.9",
+    "requests>=2.31",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.30"]
+claude = ["anthropic>=0.40"]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["engine", "orchestrator", "feasibility", "fixer", "schema", "config"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

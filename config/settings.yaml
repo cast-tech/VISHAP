@@ -1,0 +1,24 @@
+joern:
+  server_host: "127.0.0.1"
+  server_port: 8080
+  cpg_cache_dir: ".cache/cpg"
+  frontend_timeout_sec: 300
+  query_timeout_sec: 18000
+
+ollama:
+  host: "http://127.0.0.1:11434"
+  model: "qwen2.5-coder:14b-instruct-q4_K_M"
+  triage_num_ctx: 8192
+  fix_num_ctx: 8192
+  triage_temperature: 0.0
+  fix_temperature: 0.2
+
+triage:
+  always_review: true
+
+poc:
+  timeout_sec: 15
+  scratch_dir: ".cache/poc_runs"
+
+storage:
+  sqlite_path: ".cache/vishap.db"

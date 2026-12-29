@@ -1,0 +1,7 @@
+# Core runtime (scanning, benchmarks, LLM triage via a local Ollama server)
+pydantic>=2,<3
+cpgqls-client==0.0.9
+requests>=2.31
+PyYAML>=6
+# Tests
+pytest>=8
