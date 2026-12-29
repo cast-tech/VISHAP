@@ -4,8 +4,7 @@
 a locally hosted vulnerability-discovery pipeline for C/C++.
 
 VISHAP finds memory-safety and related defects with 17 checkers that run as queries
-over [Joern](https://joern.io)'s Code Property Graph (CPG), plus one checker for
-command injection in Python. A shared library of Scala analysis passes supports the
+over [Joern](https://joern.io)'s Code Property Graph (CPG). A shared library of Scala analysis passes supports the
 queries. It covers value ranges, nullability, points-to, function summaries and buffer
 capacity.
 
@@ -22,17 +21,6 @@ The release contains:
 - the benchmark and scoring scripts
 - a dataset of **316 real-world bug fragments**, each with a marked bug location
 - archived fragment verdicts and a project scan summary
-
-## Archived results
-
-| Evaluation | Recorded results |
-|---|---|
-| 316 scored fragments | 176 raw matches at the marked location and 166 after Qwen-14B triage |
-| 131 projects | 2,141 successful runs, 70 timeouts and 3 errors across 2,214 recorded project-checker pairs |
-
-The [results notes](results/README.md) explain differences from the paper and identify
-which experiments have archived data. The paper evaluates C/C++. The Python checker,
-review UI, fix suggestions and optional dynamic checks are additional features.
 
 ## Requirements
 
@@ -377,15 +365,3 @@ imports that refer to the previous namespace.
 | `VISHAP_SCAN_TARGETS` | `scan_targets` | Where `scan_projects.py` looks for projects |
 | `UI_ADDRESS`, `UI_PORT` | `127.0.0.1`, `8501` | Review UI address (`scripts/start_ui.sh`) |
 | `ANTHROPIC_API_KEY` | unset | Claude second-tier scripts only |
-
-## Limitations
-
-- **Precision on real projects.** Raw findings on real projects have low precision.
-  The triage layer reduces their volume, but real projects have no ground truth, so
-  suppression counts are not measured precision.
-- **Scope of the analysis.** Analysis and triage look at one function at a time, so
-  invariants established by a caller are not visible.
-- **Timeouts.** Very large or densely connected codebases can exceed the per-query
-  budget, in Joern's interprocedural dataflow engine. A timeout is always reported as a
-  timeout, never as zero findings.
-- **The fragment dataset is not a held-out test set.** It grew alongside the checkers.
